@@ -1,43 +1,45 @@
 package TDAS;
+
+import INFRAESTRUCTURE.AppException;
+import LOGS.Logger;
+import MODEL.Paciente;
 import java.util.ArrayList;
 import java.util.List;
-import INFRAESTRUCTURE.AppException;
-import MODEL.Paciente;
-import LOGS.Logger;
 
-public class ABTpacientes {
+public class ABBpacientes {
 
     private Nodo<Paciente> raiz; 
     private int tamanio;
     private Logger logger = Logger.getInstance();
 
-    public ABTpacientes() {
+    public ABBpacientes() {
         this.raiz = null;
         this.tamanio = 0;
     }
 
     public void insertar(Paciente paciente) {
         if (paciente == null || paciente.getCedula() == null)
-            throw new AppException("ERR-ABT-001", "Paciente o cédula nulos");
+            throw new AppException("ERR-ABB-001", "Paciente o cédula nulos");
 
-        if (buscarPorCedula(paciente.getCedula()) != null)
-            throw new AppException("ERR-ABT-002", "Ya existe un paciente con cédula: " + paciente.getCedula());
-
+        // Ahora la recursión se encarga de validar duplicados de forma eficiente
         raiz = insertarRec(raiz, paciente);
         tamanio++;
-        logger.info("Paciente insertado en árbol → cédula: " + paciente.getCedula());
-    }
+        Logger.info("Paciente insertado en árbol → cédula: " + paciente.getCedula(), "");    }
 
-    public Nodo<Paciente> insertarRec(Nodo<Paciente> nodo, Paciente paciente) {
+    private Nodo<Paciente> insertarRec(Nodo<Paciente> nodo, Paciente paciente) {
         if (nodo == null)
             return new Nodo<>(paciente);
 
         int cmp = paciente.getCedula().compareTo(nodo.getValor().getCedula());
 
-        if (cmp < 0)
+        if (cmp < 0) {
             nodo.setIzquierdo(insertarRec(nodo.getIzquierdo(), paciente));
-        else if (cmp > 0)
+        } else if (cmp > 0) {
             nodo.setDerecho(insertarRec(nodo.getDerecho(), paciente));
+        } else {
+            // Si cmp == 0, significa que la cédula ya existe en el árbol
+            throw new AppException("ERR-ABB-002", "Ya existe un paciente con cédula: " + paciente.getCedula());
+        }
 
         return nodo;
     }
@@ -58,11 +60,11 @@ public class ABTpacientes {
 
     public void eliminar(String cedula) {
         if (buscarPorCedula(cedula) == null)
-            throw new AppException("ERR-ABT-003", "No existe paciente con cédula: " + cedula);
+            throw new AppException("ERR-ABB-003", "No existe paciente con cédula: " + cedula);
 
         raiz = eliminarRec(raiz, cedula);
         tamanio--;
-        logger.info("Paciente eliminado del árbol → cédula: " + cedula);
+        Logger.info("Paciente eliminado del árbol → cédula: " + cedula(), "");
     }
 
     private Nodo<Paciente> eliminarRec(Nodo<Paciente> nodo, String cedula) {
@@ -75,11 +77,13 @@ public class ABTpacientes {
         } else if (cmp > 0) {
             nodo.setDerecho(eliminarRec(nodo.getDerecho(), cedula));
         } else {
+            // Caso 1 y 2: Un hijo o ninguno
             if (nodo.getIzquierdo() == null) return nodo.getDerecho();
             if (nodo.getDerecho() == null) return nodo.getIzquierdo();
 
+            // Caso 3: Dos hijos, buscar el sucesor en inorden (mínimo del subárbol derecho)
             Nodo<Paciente> sucesor = minimoNodo(nodo.getDerecho());
-            nodo.setValor(sucesor.getValor()); // Reemplazamos el valor
+            nodo.setValor(sucesor.getValor()); 
             nodo.setDerecho(eliminarRec(nodo.getDerecho(), sucesor.getValor().getCedula()));
         }
         return nodo;
@@ -101,10 +105,10 @@ public class ABTpacientes {
         if (nodo == null) return;
         inordenRec(nodo.getIzquierdo(), lista);  
         lista.add(nodo.getValor());           
-        inordenRec(nodo.getDerecho(),   lista);  
+        inordenRec(nodo.getDerecho(), lista);  
     }
+
     public int getTamanio() {
         return tamanio;
     }
 }
-

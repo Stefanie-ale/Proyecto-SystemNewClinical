@@ -1,6 +1,6 @@
 package TDAS;
-import java.util.NoSuchElementException;
 import MODEL.Paciente;
+import java.util.NoSuchElementException;
 
 public class ColaPrioridad {
 
@@ -52,47 +52,4 @@ public class ColaPrioridad {
 }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

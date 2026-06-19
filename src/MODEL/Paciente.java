@@ -1,6 +1,6 @@
 package MODEL;
 
-import java.util.ArrayList;
+import TDAS.ListaEnlazada;
 import java.util.List;
 
 public class Paciente {
@@ -11,22 +11,25 @@ public class Paciente {
     private String telefono;
     private String email;
     private String direccion;
-    private List<String> historialMedico;
+    private int prioridad; // 1: Normal, 2: Urgencia, 3: Emergencia Crítica
+    private ListaEnlazada<String> historialMedico;
 
+    // Constructor actualizado para recibir la gravedad/prioridad
     public Paciente(String cedula, String nombre, int edad, 
-                    String telefono, String email, String direccion) {
+                    String telefono, String email, String direccion, int prioridad) {
         this.cedula = cedula;
         this.nombre = nombre;
         this.edad = edad;
         this.telefono = telefono;
         this.email = email;
         this.direccion = direccion;
-        this.historialMedico = new ArrayList<>();
+        this.prioridad = prioridad; // Asignamos la prioridad
+        this.historialMedico = new ListaEnlazada<>();
     }
 
-    // Agregar entrada al historial
+    // Agregar entrada al historial clínico
     public void agregarHistorial(String registro) {
-        historialMedico.add(registro);
+        historialMedico.agregar(registro);
     }
 
     // Getters y Setters
@@ -72,18 +75,22 @@ public class Paciente {
          this.direccion = direccion;
     }
 
+    // Método getPrioridad ya no está vacío, ahora retorna el valor real
+    public int getPrioridad() {
+        return prioridad;
+    }
+    
+    public void setPrioridad(int prioridad) {
+        this.prioridad = prioridad;
+    }
+
     public List<String> getHistorialMedico() {
-         return historialMedico; 
+         return historialMedico.toList(); 
     }
 
     @Override
     public String toString() {
         return "Paciente{cedula='" + cedula + "', nombre='" + nombre + 
-               "', edad=" + edad + "}";
-    }
-
-    public int getPrioridad() {
-        throw new UnsupportedOperationException("Unimplemented method 'getPrioridad'");
+               "', prioridad=" + prioridad + "}";
     }
 }
-
