@@ -1,0 +1,49 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Appi",
+            "request": "launch",
+            "mainClass": "Appi",
+            "projectName": "Proyecto-SystemNewClinicalS4_e756121d"
+        },
+        {
+            "type": "java",
+            "name": "AppReal",
+            "request": "launch",
+            "mainClass": "AppReal",
+            "projectName": "Proyecto-SystemNewClinicalS4_e756121d"
+        },
+        {
+            "type": "java",
+            "name": "Programa",
+            "request": "launch",
+            "mainClass": "TDAS.Programa",
+            "projectName": "Proyecto-SystemNewClinicalS4_e756121d"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "App",
+            "projectName": "Proyecto-SystemNewClinicalS4_e756121d"
+        },
+        {
+            "type": "java",
+            "name": "Appsc",
+            "request": "launch",
+            "mainClass": "Appsc",
+            "projectName": "Proyecto-SystemNewClinicalS4_e756121d"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        }
+    ]
+}
